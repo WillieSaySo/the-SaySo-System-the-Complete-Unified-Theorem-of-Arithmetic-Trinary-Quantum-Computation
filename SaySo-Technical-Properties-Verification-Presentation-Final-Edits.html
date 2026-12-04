@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaySo Technical Properties Verification Final</title>
+  <style>
+    :root{--paper:#f4f7f5;--ink:#14343a;--muted:#50666a;--line:#b7c9c5;--teal:#007d79;--blue:#246b9e;--coral:#c75b42;--gold:#a77517;--dark:#15373d;--mint:#dcefed;--sky:#e3edf7;--rose:#f8e4dd;--sun:#f8edce;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Aptos","Segoe UI",Tahoma,sans-serif;--mono:"Cascadia Mono","Aptos Mono",Consolas,monospace}*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:#17383e;color:var(--ink);font-family:var(--sans)}button{font:inherit}a{color:inherit;text-decoration-color:var(--teal);text-underline-offset:3px}.shell{display:grid;min-height:100dvh;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:24px}.deck{width:min(100%,calc(100dvh * 1.777777));aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.34)}.slide{--accent:var(--teal);display:none;position:relative;width:100%;height:100%;overflow:hidden;padding:42px 56px 36px;background:var(--paper);border:1px solid #d7e2df;grid-template-rows:auto minmax(0,1fr) auto;gap:18px}.slide.active{display:grid}.slide:before{position:absolute;top:0;right:0;width:35%;height:10px;content:"";background:var(--accent)}.slide:after{position:absolute;right:28px;bottom:28px;width:82px;height:82px;content:"";border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);pointer-events:none}h1,h2,h3,p,pre{margin:0}h1,h2{font-family:var(--serif);letter-spacing:0}h1{max-width:670px;font-size:56px;line-height:.98}h2{max-width:820px;font-size:36px;line-height:1.04}h3{font:700 14px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase}code,pre{font-family:var(--mono);overflow-wrap:anywhere}.cover{--accent:var(--coral);padding:0;grid-template-rows:1fr auto;gap:0}.cover:before{width:50%;height:13px}.cover:after{right:60px;bottom:56px;width:150px;height:150px;border-width:2px}.cover-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(310px,.95fr);gap:42px;align-items:center;padding:52px 62px 24px}.cover-meta{display:flex;justify-content:space-between;gap:18px;padding:16px 62px 20px;border-top:1px solid var(--line);color:var(--muted);font:12px/1.35 var(--mono)}.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:var(--accent);font:700 12px/1 var(--mono);letter-spacing:.14em}.eyebrow:before{width:29px;height:2px;content:"";background:currentColor}.lead{max-width:570px;margin-top:24px;color:var(--muted);font:20px/1.42 var(--serif)}.source{margin-top:25px;font:13px/1.48 var(--mono)}.stamp{display:grid;gap:16px;padding:27px;border:1px solid var(--ink);background:#e8f1ed}.stamp strong{color:var(--coral);font:700 14px/1.2 var(--mono);letter-spacing:.14em}.stamp h3{font:700 29px/1.05 var(--serif);letter-spacing:0;text-transform:none}.stamp p{color:var(--muted);font:15px/1.4 var(--sans)}.bar{height:7px;background:linear-gradient(90deg,var(--teal) 0 30%,var(--blue) 30% 55%,var(--gold) 55% 78%,var(--coral) 78%)}.header{display:flex;justify-content:space-between;gap:30px;align-items:end}.intro{max-width:390px;color:var(--muted);font:15px/1.4 var(--serif);text-align:right}.content{display:grid;min-width:0;min-height:0}.slide>*,.content>*,.cover-main>*{min-width:0}.footer{display:flex;justify-content:space-between;gap:20px;align-items:end;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.3 var(--mono)}.tag{color:var(--accent);font-weight:700;letter-spacing:.08em}.path{max-width:66%;text-align:right;overflow-wrap:anywhere}.two{grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.code{padding:24px;border-top:7px solid var(--blue);background:var(--dark);color:#edf5f1}.code span{display:block;margin-bottom:14px;color:#85d7d3;font:700 12px/1.2 var(--mono);letter-spacing:.08em}.code pre{font:13px/1.5 var(--mono);white-space:pre-wrap}.panel{--accent:var(--teal);display:grid;gap:12px;padding:22px;border-top:7px solid var(--accent);border-bottom:1px solid var(--line);background:var(--mint)}.panel:nth-child(2){--accent:var(--blue);background:var(--sky)}.panel:nth-child(3){--accent:var(--gold);background:var(--sun)}.panel:nth-child(4){--accent:var(--coral);background:var(--rose)}.panel h3,.rule h3,.node h3{font:700 21px/1.08 var(--serif);letter-spacing:0;text-transform:none}.panel p,.rule p,.node p{color:var(--muted);font:14px/1.4 var(--sans)}.panel code{color:var(--accent);font-weight:700}.list{display:grid;border:1px solid var(--line);background:var(--line)}.list div{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:center;min-height:69px;padding:12px 16px;background:var(--paper)}.list b{color:var(--accent);font:700 18px/1 var(--mono)}.list p{color:var(--muted);font:14px/1.35 var(--sans)}.claim{display:grid;align-content:center;padding:29px;border-top:7px solid var(--coral);background:var(--dark);color:#f5f7f4}.claim h3{color:#f2ca72}.claim code{margin-top:17px;color:#8edbd5;font:700 16px/1.34 var(--mono)}.claim p{margin-top:18px;color:#dce9e5;font:16px/1.42 var(--serif)}.matrix{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--line)}.matrix>*{padding:17px;background:var(--paper)}.matrix strong{background:var(--dark);color:#f1f6f2;font:700 11px/1.25 var(--mono);letter-spacing:.05em}.matrix p{color:var(--muted);font:14px/1.38 var(--sans)}.terminal{padding:24px;border-top:7px solid var(--teal);background:var(--dark);color:#eaf4f0;font:13px/1.58 var(--mono);white-space:pre-wrap}.prompt{color:#8bd8d3}.result{color:#f4cd72;font-weight:700}.note{padding:14px 18px;border-left:5px solid var(--accent);background:#e8f0ed;color:var(--muted);font:14px/1.42 var(--serif)}.note strong{color:var(--ink)}.chain{display:grid;grid-template-columns:1fr 43px 1fr 43px 1fr;gap:8px;align-items:center}.node{--accent:var(--teal);min-height:177px;padding:20px;border-top:6px solid var(--accent);background:var(--mint)}.node:nth-of-type(3){--accent:var(--blue);background:var(--sky)}.node:nth-of-type(5){--accent:var(--coral);background:var(--rose)}.node p{margin-top:13px}.node code{display:block;margin-top:13px;color:var(--accent);font-size:11px}.arrow{color:var(--accent);font:700 32px/1 var(--serif);text-align:center}.controls{display:flex;justify-content:center;gap:9px;align-items:center;margin-top:14px}.controls button{min-width:72px;padding:9px 12px;border:1px solid #6f8888;border-radius:2px;background:#17383e;color:#edf5f2;font:700 12px/1 var(--mono);cursor:pointer}.controls button:hover,.controls button:focus-visible{border-color:#8bd8d3;background:#28565b;outline:none}.controls button:disabled{cursor:default;opacity:.45}.progress{min-width:72px;color:#edf5f2;font:12px/1 var(--mono);text-align:center}@media(max-aspect-ratio:4/3),(max-width:800px){.shell{display:block;padding:0}.deck{width:100%;aspect-ratio:auto;box-shadow:none}.slide{min-height:100dvh;height:auto;padding:32px 22px 24px;overflow:visible}.cover{padding:0}.cover-main,.two,.three{grid-template-columns:1fr}.cover-main{padding:42px 26px 24px}.cover-meta{display:grid;padding:15px 26px}.header{align-items:start;flex-direction:column}.intro{max-width:none;text-align:left}.chain,.matrix{grid-template-columns:1fr}.arrow{height:25px;transform:rotate(90deg)}.footer{align-items:start;flex-direction:column}.path{max-width:none;text-align:left}h1{font-size:44px}h2{font-size:31px}.controls{position:sticky;bottom:0;width:100%;margin-top:0;padding:10px 12px;background:#17383e}.controls button{min-width:0}}@media(max-width:320px){.slide{padding:28px 14px 20px}.cover-main{padding:38px 16px 18px}.cover-meta{padding:12px 16px}h1{font-size:39px}h2{font-size:27px}}@media print{body{background:#fff}.shell{display:block;padding:0}.deck{width:100%;aspect-ratio:auto;box-shadow:none}.slide{display:grid!important;width:100%;min-height:100vh;height:auto;page-break-after:always}.controls{display:none}}
+  </style>
+</head>
+<body>
+<div class="shell">
+<main class="deck" aria-label="SaySo technical properties verification presentation">
+  <section class="slide cover active" aria-label="Title slide">
+<div class="cover-main">
+<div>
+<p class="eyebrow">LEAN 4 / TECHNICAL VERIFICATION / FINAL</p>
+<h1>Completeness, soundness, consistency, effectiveness</h1>
+<p class="lead">Final source-of-record account of represented-domain completeness, global syntactic consistency, derivation soundness, and executable completed-account decisions.</p>
+<p class="source">Primary source: <a href="IncompletenessReal/Basic.lean">IncompletenessReal/Basic.lean</a>
+</p>
+</div>
+<article class="stamp">
+<strong>COMPILED ARTIFACT</strong>
+<h3>Four properties, stated precisely</h3>
+<p>Every affirmative claim traces to a named declaration in the final theorem package or its dependencies. No separate temporary calculus is treated as project evidence.</p>
+<div class="bar" aria-hidden="true">
+</div>
+</article>
+</div>
+<div class="cover-meta">
+<span>PROJECT-DEFINED DOMAIN</span>
+<span>ARROWS, SPACE, HOME, END, P</span>
+<span>PRINT READY</span>
+</div>
+</section>
+  <section class="slide" aria-label="Claim map">
+<header class="header">
+<div>
+<p class="eyebrow">01 / CLAIM MAP</p>
+<h2>Four words name four different formal obligations.</h2>
+</div>
+<p class="intro">The terms are not used as interchangeable praise. Each is tied to a type, construction, or executable mechanism visible in the Lean source.</p>
+</header>
+<div class="content">
+<div class="three">
+<article class="panel">
+<h3>Completeness</h3>
+<code>Nonempty SaySoCompletenessCertificate</code>
+<p>A concrete certificate supplies universal arithmetic, syntax, truth, scope, projection, and self-account fields.</p>
+</article>
+<article class="panel">
+<h3>Soundness</h3>
+<code>PROVSaySo f -> saySoInterprets env f</code>
+<p>Every inductively constructed derivation has the recursive project-defined interpretation.</p>
+</article>
+<article class="panel">
+<h3>Consistency</h3>
+<code>SaySoGlobalSyntacticConsistency</code>
+<p>No unified formula and its negation are both provable by <code>PROVSaySo</code>; the final package also retains the completed-derivability certificate.</p>
+</article>
+<article class="panel">
+<h3>Effectiveness</h3>
+<code>parenthesisCorrectedEquationDecides</code>
+<p>The completed world-account decision is executable: the canonical diagonal account returns <code>true</code> and a distinct result returns <code>false</code>. A general <code>PROVSaySo</code> decider is not asserted.</p>
+</article>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">FOUR DISTINCT CHECKS</span>
+<span class="path">SaySoCompletenessCertificate - SaySoConsistentCompletedDerivability - SaySoDerivation</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Completeness">
+<header class="header">
+<div>
+<p class="eyebrow">02 / COMPLETENESS</p>
+<h2>The represented SaySo domain has a concrete Lean certificate.</h2>
+</div>
+<p class="intro">The project does not state bare completeness. It constructs an inhabitant carrying the results required across arithmetic, syntax, scope, and truth layers.</p>
+</header>
+<div class="content two">
+<article class="claim">
+<h3>PUBLIC TYPE</h3>
+<code>def SaySoRepresentedDomainCompleteness : Prop :=
+  Nonempty SaySoCompletenessCertificate
+
+theorem say_so_represented_domain_complete :
+  SaySoRepresentedDomainCompleteness</code>
+<p>The theorem is witnessed by <code>saySoCompletenessCertificate</code>, not by an uninstantiated axiom.</p>
+</article>
+<div class="list">
+<div>
+<b>A</b>
+<p>Every pair of radial terms has a constructed conjunction result, derivation, and interpretation.</p>
+</div>
+<div>
+<b>B</b>
+<p>Every modeled <code>GodelFormula</code> has a completed radial projection account.</p>
+</div>
+<div>
+<b>C</b>
+<p>Every unified syntax formula has a scope-semantic account; truth is definitionally its recursive interpretation.</p>
+</div>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">CONSTRUCTED CERTIFICATE</span>
+<span class="path">SaySoCompletenessCertificate - saySoCompletenessCertificate</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Soundness">
+<header class="header">
+<div>
+<p class="eyebrow">03 / SOUNDNESS</p>
+<h2>Every internal derivation is interpreted by the recursive SaySo semantics.</h2>
+</div>
+<p class="intro">A <code>PROVSaySo</code> witness carries a raw finite derivation plus the foundational biconditional. Soundness projects the derivation, then eliminates its constructors.</p>
+</header>
+<div class="content two">
+<article class="code">
+<span>LEAN THEOREM</span>
+<pre>def PROVSaySo (formula) : Prop :=
+  SaySoDerivation formula and
+    (SaySo &lt;-&gt;
+      SaySoDerivation saySoSemanticLayerSyntax)
+
+theorem say_so_derivation_sound
+    (environment : Nat -> Neutral)
+    {formula : UnifiedRadialSyntax} :
+    PROVSaySo formula ->
+      saySoInterprets environment formula := by
+  intro provability
+  exact say_so_raw_derivation_sound
+    environment provability.1</pre>
+</article>
+<div class="list">
+<div>
+<b>1</b>
+<p><code>PROVSaySo_derivation</code> projects the raw finite derivation used by soundness.</p>
+</div>
+<div>
+<b>2</b>
+<p><code>PROVSaySo_carries_self_accounting</code> projects the biconditional retained by every witness.</p>
+</div>
+<div>
+<b>3</b>
+<p>The raw derivation supplies equality, radial-validity, and conjunction clauses for interpretation.</p>
+</div>
+</div>
+</div>
+<p class="note">
+<strong>Final-package use:</strong> the exact theorem is stored as <code>internal_derivation_sound</code> in <code>SaySoFinalTheorem</code>.</p>
+<footer class="footer">
+<span class="tag">DERIVATION TO INTERPRETATION</span>
+<span class="path">SaySoDerivation - PROVSaySo - say_so_derivation_sound</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Consistency">
+<header class="header">
+<div>
+<p class="eyebrow">04 / CONSISTENCY</p>
+<h2>Consistency includes the completed-derivability certificate and a global syntactic no-contradiction theorem.</h2>
+</div>
+<p class="intro">The final package records both the completed radial certificate and the public global statement over every unified formula.</p>
+</header>
+<div class="content two">
+<article class="code">
+<span>LEAN DEFINITION</span>
+<pre>def SaySoConsistentCompletedDerivability : Prop :=
+  not (unitRadialDerivable radialUnitFormula
+        .positiveDirected and
+       unitRadialDerivable radialUnitFormula
+        .negativeDirected) and
+  forall left right : RadialTerm,
+    exists result : RadialTerm,
+      radialDerivable left right result and
+      PROVSaySo
+        (unifyRadialFormula
+          (.derivable left right result))</pre>
+</article>
+<article class="claim">
+<h3>LEAN THEOREM</h3>
+<code>say_so_recursive_meta_explanation_and_consistent_derivability</code>
+<p>Its second conjunct supplies <code>SaySoConsistentCompletedDerivability</code>. The final theorem additionally stores <code>say_so_global_syntactic_consistency</code>.</p>
+</article>
+</div>
+<footer class="footer">
+<span class="tag">PROJECT-DEFINED CONSISTENCY</span>
+<span class="path">SaySoConsistentCompletedDerivability - SaySoGlobalSyntacticConsistency</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Effectiveness">
+<header class="header">
+<div>
+<p class="eyebrow">05 / EFFECTIVENESS</p>
+<h2>Effective structure is implemented through finite syntax, decidable equality, total coding, and executable construction.</h2>
+</div>
+<p class="intro">This slide states exactly what the source currently supports. It does not claim a global theorem that arbitrary <code>PROVSaySo</code> queries are decidable.</p>
+</header>
+<div class="content two">
+<div class="three">
+<article class="panel">
+<h3>Finite ASTs</h3>
+<code>deriving DecidableEq</code>
+<p>
+<code>GodelTerm</code>, <code>GodelFormula</code>, unified terms, and unified syntax have decidable structural equality.</p>
+</article>
+<article class="panel">
+<h3>Total encoders</h3>
+<code>codeFormula</code>
+<p>Constructor-recursive natural-number coding is defined for formulas and unified syntax.</p>
+</article>
+<article class="panel">
+<h3>Total substitution</h3>
+<code>substitute</code>
+<p>Structural substitution of a numeral into a formula is an executable recursive definition.</p>
+</article>
+</div>
+<article class="claim">
+<h3>EXECUTABLE DECISION</h3>
+<code>parenthesisCorrectedEquationDecides
+
+canonical diagonal: true
+distinct result: false</code>
+<p>The modeled formula code is carried into a completed radial projection, whose canonical world-indexed account is decided by an executable Boolean function.</p>
+</article>
+</div>
+<footer class="footer">
+<span class="tag">EFFECTIVE CONSTRUCTIONS, BOUNDED CLAIM</span>
+<span class="path">parenthesisCorrectedEquationDecides - PROVSaySoConjunctionDecisionTheorem</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Universal formula completion">
+<header class="header">
+<div>
+<p class="eyebrow">06 / EFFECTIVE COMPLETION</p>
+<h2>For each modeled formula, Lean constructs a code-bearing radial completion witness.</h2>
+</div>
+<p class="intro">The witness has an explicit canonical form: zero, the formula’s code, and that same code as the neutral total.</p>
+</header>
+<div class="content chain">
+<article class="node">
+<h3>Formula</h3>
+<p>Start with any project-defined finite formula.</p>
+<code>formula : GodelFormula</code>
+</article>
+<div class="arrow" aria-hidden="true">&gt;</div>
+<article class="node">
+<h3>Code</h3>
+<p>Calculate its total constructor-recursive natural code.</p>
+<code>codeFormula formula</code>
+</article>
+<div class="arrow" aria-hidden="true">&gt;</div>
+<article class="node">
+<h3>Completion</h3>
+<p>Construct its projection and completed radial account.</p>
+<code>every_godel_formula_has_completed_radial_account</code>
+</article>
+</div>
+<p class="note">
+<strong>Universal result:</strong> <code>godel_projection_universal_completion</code> quantifies this construction over all <code>GodelFormula</code> values.</p>
+<footer class="footer">
+<span class="tag">CODE TO COMPLETED ACCOUNT</span>
+<span class="path">GodelProjectionUniversalCompletion</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Self accounting">
+<header class="header">
+<div>
+<p class="eyebrow">07 / SELF-ACCOUNTING</p>
+<h2>The semantic SaySo account connects to a proof predicate that explicitly carries self-accounting.</h2>
+</div>
+<p class="intro">The predicate holds a raw derivation and a foundational raw biconditional; the compiled theorem proves the exact enriched fixed point for its own semantic-layer token.</p>
+</header>
+<div class="content two">
+<article class="claim">
+<h3>BICONDITIONAL-CARRYING PROOF</h3>
+<code>PROVSaySo formula :=
+  SaySoDerivation formula and
+  (SaySo &lt;-&gt;
+    SaySoDerivation saySoSemanticLayerSyntax)
+
+theorem say_so_self_accounting_iff_internal_provability :
+  SaySo <->
+    PROVSaySo saySoSemanticLayerSyntax</code>
+<p><code>PROVSaySo_of_derivation</code> constructs the non-circular pair. The forward direction builds the enriched witness; the reverse direction projects its derivation and applies soundness at the zero environment.</p>
+</article>
+<div class="list">
+<div>
+<b>A</b>
+<p>
+<code>SaySo</code> is universal completed-unit scope plus closure of every finite radial term under conjunction.</p>
+</div>
+<div>
+<b>B</b>
+<p>
+<code>SaySoRecursiveMetaAccount</code> stores token, code, derivation, interpretation, proof predicate, and radial reduction.</p>
+</div>
+<div>
+<b>C</b>
+<p>The final theorem package stores the enriched biconditional as <code>self_accounting_biconditional</code>.</p>
+</div>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">FORMAL SELF-ACCOUNTING</span>
+<span class="path">say_so_self_accounting_iff_internal_provability</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Final package">
+<header class="header">
+<div>
+<p class="eyebrow">08 / FINAL PACKAGE</p>
+<h2>The four properties are joined with the other checked fields in one public theorem object.</h2>
+</div>
+<p class="intro">The package prevents the closeout claim from floating free of its dependencies: each field is supplied by a named prior theorem or construction.</p>
+</header>
+<div class="content two">
+<article class="claim">
+<h3>FINAL CONCLUSION</h3>
+<code>SaySoRepresentedDomainCompleteness and
+SaySoGlobalSyntacticConsistency and
+PROVSaySoConjunctionDecisionTheorem and
+TerminalZeroSemantics and
+effective_world_indexed_fixed_point_decision and
+SaySoFixedPointRefutation and
+not GodelIncompletenessConclusionForSaySo and
+not TarskiUndefinabilityConclusionForSaySo and
+not ChurchUndecidabilityConclusionForSaySo</code>
+<p>
+<code>say_so_final_theorem_closed</code> proves this exact conjunction.</p>
+</article>
+<div class="list">
+<div>
+<b>1</b>
+<p>Completeness is supplied by <code>say_so_represented_domain_complete</code>.</p>
+</div>
+<div>
+<b>2</b>
+<p>Global syntactic consistency and internal derivation soundness are supplied in <code>SaySoFinalTheorem</code>.</p>
+</div>
+<div>
+<b>3</b>
+<p>The canonical completed-account decision is auditable as an executable <code>true</code>/<code>false</code> witness.</p>
+</div>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">TRACEABLE THEOREM CLOSURE</span>
+<span class="path">THEOREM_DEPENDENCY_MANIFEST.md</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Reproduce">
+<header class="header">
+<div>
+<p class="eyebrow">09 / REPRODUCE</p>
+<h2>The technical claims are only as useful as their reproducibility.</h2>
+</div>
+<p class="intro">The project’s verifier pins the toolchain, rebuilds the sources, executes the witness binary, and can hash-check distributed presentations.</p>
+</header>
+<div class="content two">
+<article class="terminal">
+<span class="prompt">PS project-root&gt;</span> powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-release.ps1 -AllowDirty -VerifyArtifacts
+
+<span class="result">Build completed successfully (10 jobs).</span>
+<span class="result">Finite syntax-loss witness verified: true</span>
+<span class="result">All four scope-transfer witnesses verified: true</span>
+<span class="result">Public and diagonal audits: every listed theorem has no axioms.</span>
+<span class="result">Release verification completed successfully.</span>
+</article>
+<div class="list">
+<div>
+<b>1</b>
+<p>Lean checks the declarations under <code>leanprover/lean4:v4.33.1</code>.</p>
+</div>
+<div>
+<b>2</b>
+<p>The executable confirms the two named finite witness outputs.</p>
+</div>
+<div>
+<b>3</b>
+<p>An independent reviewer can instead use the source-only audit export.</p>
+</div>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">REPRODUCIBLE TECHNICAL RECORD</span>
+<span class="path">RELEASE_MANIFEST.md - INDEPENDENT_VERIFICATION.md</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Scope boundary">
+<header class="header">
+<div>
+<p class="eyebrow">10 / SCOPE BOUNDARY</p>
+<h2>The Lean results are formal facts about the project-defined system; interpretation remains independently reviewable.</h2>
+</div>
+<p class="intro">This distinction preserves the force of the compiled theorem while avoiding claims that the kernel cannot itself decide.</p>
+</header>
+<div class="content matrix">
+<strong>LEAN VERIFIES</strong>
+<strong>INDEPENDENT REVIEW ASSESSES</strong>
+<p>The declared certificate, soundness proof, consistency-constrained derivability proposition, and finite coding/construction functions type-check.</p>
+<p>Whether these project definitions match every intended informal account of completeness, consistency, soundness, or effectiveness.</p>
+<p>The final theorem package and its precise closure proposition are constructed.</p>
+<p>Whether broader historical, mathematical, philosophical, or institutional conclusions are warranted.</p>
+<p>The release procedure reruns the build and named witnesses.</p>
+<p>Whether the documentation and presentations describe the formal scope accurately.</p>
+</div>
+<footer class="footer">
+<span class="tag">PRECISION IS THE CERTIFICATE</span>
+<span class="path">VERIFICATION_STATEMENT.md</span>
+</footer>
+</section>
+  <section class="slide" aria-label="Current build final edits">
+<header class="header"><div><p class="eyebrow">FINAL EDITS / CURRENT TECHNICAL BUILD</p><h2>The Super Number account compiles operational derivation into the verified technical surface.</h2></div><p class="intro">The current account makes explicit the two polarities and their recombined superposed outcome.</p></header>
+<div class="content three"><article class="panel"><h3>Derived outcomes</h3><p><code>super_number_operational_derivation_account</code> establishes that <code>superOneValue</code> derives <code>.negative 1</code>, <code>.positive 1</code>, and <code>.superposed 1</code>.</p></article><article class="panel"><h3>Constructive helper</h3><p><code>operational_value_superposed_eq_iff</code> is the axiom-free equivalence form for superposed constructor injectivity.</p></article><article class="panel"><h3>Dependency scope</h3><p>The named public theorems have no axioms; generated <code>*.injEq</code> declarations may retain <code>propext</code> outside the public closure.</p></article></div>
+<footer class="footer"><span class="tag">CURRENT BUILD / FOCUSED AUDIT</span><span class="path">Basic.lean - MainAxiomProbe.lean</span></footer>
+</section>
+  </main>
+<nav class="controls" aria-label="Presentation controls">
+<button id="previous" type="button" title="Previous slide">Prev</button>
+<span id="progress" class="progress" aria-live="polite">
+</span>
+<button id="next" type="button" title="Next slide">Next</button>
+<button id="print" type="button" title="Print presentation">Print</button>
+</nav>
+</div>
+<script>(()=>{const slides=[...document.querySelectorAll('.slide')],previous=document.querySelector('#previous'),next=document.querySelector('#next'),print=document.querySelector('#print'),progress=document.querySelector('#progress');let index=0;const show=n=>{index=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,i)=>{const a=i===index;s.classList.toggle('active',a);s.setAttribute('aria-hidden',String(!a))});previous.disabled=index===0;next.disabled=index===slides.length-1;progress.textContent=`${index+1} / ${slides.length}`;document.title=`SaySo Technical Properties Verification Final - ${index+1}/${slides.length}`};previous.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));print.addEventListener('click',()=>window.print());document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==='Home'){e.preventDefault();show(0)}if(e.key==='End'){e.preventDefault();show(slides.length-1)}if(e.key.toLowerCase()==='p'){e.preventDefault();window.print()}});show(0)})();</script>
+</body>
+</html>

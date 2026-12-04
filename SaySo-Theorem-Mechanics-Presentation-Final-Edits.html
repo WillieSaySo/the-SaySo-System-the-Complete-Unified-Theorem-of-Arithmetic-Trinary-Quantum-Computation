@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the SaySo Theorem Works</title>
+  <style>
+    :root { --paper:#f5f7f4; --ink:#15313a; --muted:#52656b; --line:#afc1bf; --teal:#007d79; --blue:#256b9e; --coral:#c75b42; --gold:#a97516; --pale-teal:#dcefee; --pale-blue:#e3edf7; --pale-coral:#f8e4dd; --pale-gold:#f8eecf; --dark:#16343b; --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif; --mono:"Cascadia Mono","Aptos Mono",Consolas,monospace; --sans:"Aptos","Segoe UI",Tahoma,sans-serif; }
+    * { box-sizing:border-box; }
+    html,body { min-height:100%; margin:0; }
+    body { background:#18363d; color:var(--ink); font-family:var(--sans); }
+    button { font:inherit; }
+    a { color:inherit; text-decoration-color:var(--teal); text-underline-offset:3px; }
+    .shell { display:grid; min-height:100dvh; grid-template-rows:minmax(0,1fr) auto; place-items:center; padding:24px; }
+    .deck { width:min(100%,calc(100dvh * 1.777777)); aspect-ratio:16/9; box-shadow:0 24px 60px rgba(3,19,24,.4); }
+    .slide { --accent:var(--teal); display:none; position:relative; isolation:isolate; width:100%; height:100%; overflow:hidden; padding:42px 56px 36px; background:var(--paper); border:1px solid #d7e2df; grid-template-rows:auto minmax(0,1fr) auto; gap:18px; }
+    .slide.active { display:grid; }
+    .slide::before { position:absolute; z-index:-1; top:0; right:0; width:35%; height:10px; content:""; background:var(--accent); }
+    .slide::after { position:absolute; z-index:-1; right:28px; bottom:28px; width:86px; height:86px; content:""; border:1px solid color-mix(in srgb,var(--accent) 45%,transparent); }
+    h1,h2,h3,p,pre { margin:0; }
+    h1,h2 { font-family:var(--serif); letter-spacing:0; }
+    h1 { max-width:650px; font-size:56px; line-height:.98; }
+    h2 { max-width:850px; font-size:36px; line-height:1.03; }
+    h3 { font:700 14px/1.2 var(--mono); letter-spacing:.04em; text-transform:uppercase; }
+    code,pre { font-family:var(--mono); overflow-wrap:anywhere; }
+    .cover { --accent:var(--coral); padding:0; grid-template-rows:1fr auto; gap:0; }
+    .cover::before { width:50%; height:13px; }
+    .cover::after { right:60px; bottom:56px; width:156px; height:156px; border-width:2px; }
+    .cover-main { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr); gap:42px; align-items:center; padding:52px 62px 24px; }
+    .cover-meta { display:flex; justify-content:space-between; gap:24px; padding:16px 62px 20px; border-top:1px solid var(--line); color:var(--muted); font:12px/1.35 var(--mono); letter-spacing:.02em; }
+    .eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 16px; color:var(--accent); font:700 12px/1 var(--mono); letter-spacing:.14em; }
+    .eyebrow::before { width:29px; height:2px; content:""; background:currentColor; }
+    .lead { max-width:560px; margin-top:24px; color:var(--muted); font:20px/1.42 var(--serif); }
+    .source { margin-top:25px; font:13px/1.48 var(--mono); overflow-wrap:anywhere; }
+    .cover-map { display:grid; grid-template-columns:1fr 35px 1fr; gap:11px; align-items:center; padding:27px; border:1px solid var(--ink); background:#e8f1ed; }
+    .cover-node { min-height:128px; padding:18px; border-top:6px solid var(--teal); background:var(--paper); }
+    .cover-node:last-child { border-color:var(--coral); background:var(--pale-coral); }
+    .cover-node span { color:var(--muted); font:700 11px/1.25 var(--mono); letter-spacing:.06em; }
+    .cover-node strong { display:block; margin-top:11px; font:700 23px/1.08 var(--serif); }
+    .arrow { color:var(--coral); font:700 30px/1 var(--serif); text-align:center; }
+    .cover-note { grid-column:1/-1; margin-top:5px; padding:13px 15px; border-left:5px solid var(--coral); background:var(--dark); color:#f5f7f4; font:700 13px/1.42 var(--mono); }
+    .header { display:flex; justify-content:space-between; gap:30px; align-items:end; }
+    .intro { max-width:385px; color:var(--muted); font:15px/1.38 var(--serif); text-align:right; }
+    .content { display:grid; min-width:0; min-height:0; }
+    .slide > *,.cover-main > *,.cover-meta > *,.content > * { min-width:0; }
+    .footer { display:flex; justify-content:space-between; gap:20px; align-items:end; padding-top:13px; border-top:1px solid var(--line); color:var(--muted); font:11px/1.3 var(--mono); }
+    .tag { color:var(--accent); font-weight:700; letter-spacing:.08em; }
+    .path { max-width:66%; text-align:right; overflow-wrap:anywhere; }
+    .two { grid-template-columns:1fr 1fr; gap:26px; align-items:stretch; }
+    .three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .code { padding:25px; border-top:7px solid var(--blue); background:var(--dark); color:#edf5f1; }
+    .code span { display:block; margin-bottom:14px; color:#85d7d3; font:700 12px/1.2 var(--mono); letter-spacing:.08em; }
+    .code pre { font:14px/1.54 var(--mono); white-space:pre-wrap; }
+    .steps { display:grid; border:1px solid var(--line); background:var(--line); }
+    .steps article { display:grid; grid-template-columns:42px 1fr; gap:14px; align-items:center; min-height:71px; padding:13px 16px; background:var(--paper); }
+    .steps b { color:var(--accent); font:700 18px/1 var(--mono); }
+    .steps p { color:var(--muted); font:14px/1.35 var(--sans); }
+    .panel { --accent:var(--teal); display:grid; gap:13px; padding:22px; border-top:7px solid var(--accent); border-bottom:1px solid var(--line); background:#e8f2ee; }
+    .panel:nth-child(2) { --accent:var(--blue); background:var(--pale-blue); }
+    .panel:nth-child(3) { --accent:var(--coral); background:var(--pale-coral); }
+    .panel h3,.rule h3 { color:var(--ink); font:700 21px/1.08 var(--serif); letter-spacing:0; text-transform:none; }
+    .panel code { color:var(--accent); font:700 13px/1.35 var(--mono); }
+    .panel p,.rule p { color:var(--muted); font:14px/1.4 var(--sans); }
+    .note { padding:13px 17px; border-left:5px solid var(--accent); background:#e8f0ed; color:var(--muted); font:14px/1.4 var(--serif); }
+    .note strong { color:var(--ink); }
+    .scope { display:grid; grid-template-columns:1fr 48px 1fr; gap:10px; align-items:center; padding:26px; border:1px solid var(--ink); background:#e8f1ed; }
+    .scope-box { min-height:185px; padding:22px; border-top:6px solid var(--teal); background:var(--paper); }
+    .scope-box:last-child { border-color:var(--coral); background:var(--pale-coral); }
+    .scope-box h3 { color:var(--ink); font:700 22px/1.1 var(--serif); letter-spacing:0; text-transform:none; }
+    .scope-box p { margin-top:14px; color:var(--muted); font:14px/1.4 var(--sans); }
+    .facts { display:grid; gap:11px; padding:24px; border-top:7px solid var(--gold); background:var(--pale-gold); }
+    .facts p { color:#5c4b1e; font:15px/1.4 var(--serif); }
+    .facts code { color:#70510b; font-weight:700; }
+    .rules { display:grid; gap:10px; }
+    .rule { --accent:var(--teal); padding:18px 20px; border-left:5px solid var(--accent); background:#e8f2ee; }
+    .rule:nth-child(2) { --accent:var(--blue); background:var(--pale-blue); }
+    .rule:nth-child(3) { --accent:var(--coral); background:var(--pale-coral); }
+    .rule p { margin-top:8px; font-size:13px; line-height:1.36; }
+    .rule code { color:var(--accent); font-weight:700; }
+    .trace { display:grid; grid-template-columns:1fr 52px 1fr 52px 1fr; gap:8px; align-items:center; }
+    .trace-node { --accent:var(--teal); min-height:175px; padding:21px; border-top:6px solid var(--accent); background:#e8f2ee; }
+    .trace-node:nth-of-type(3) { --accent:var(--blue); background:var(--pale-blue); }
+    .trace-node:nth-of-type(5) { --accent:var(--coral); background:var(--pale-coral); }
+    .trace-node h3 { color:var(--ink); font:700 18px/1.12 var(--serif); letter-spacing:0; text-transform:none; }
+    .trace-node p { margin-top:13px; color:var(--muted); font:13px/1.36 var(--sans); }
+    .trace-node code { display:block; margin-top:13px; color:var(--ink); font-size:11px; }
+    .trace-arrow { color:var(--accent); font:700 34px/1 var(--serif); text-align:center; }
+    .bundle { display:grid; gap:1px; border:1px solid var(--line); background:var(--line); }
+    .bundle div { display:grid; grid-template-columns:40px 1fr; gap:13px; align-items:center; padding:11px 15px; background:var(--paper); }
+    .bundle b { color:var(--accent); font:700 15px/1 var(--mono); }
+    .bundle span { color:var(--muted); font:13px/1.33 var(--sans); }
+    .claim { display:grid; align-content:center; padding:30px; border-top:7px solid var(--coral); background:var(--dark); color:#f5f7f4; }
+    .claim h3 { color:#f2ca72; }
+    .claim code { margin-top:17px; color:#8edbd5; font:700 18px/1.34 var(--mono); }
+    .claim p { margin-top:18px; color:#dce9e5; font:16px/1.42 var(--serif); }
+    .matrix { display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); background:var(--line); }
+    .matrix > * { padding:17px; background:var(--paper); }
+    .matrix strong { background:var(--dark); color:#f1f6f2; font:700 11px/1.25 var(--mono); letter-spacing:.05em; }
+    .matrix p { color:var(--muted); font:13px/1.38 var(--sans); }
+    .matrix code { color:var(--ink); font-size:12px; }
+    .terminal { padding:24px; border-top:7px solid var(--teal); background:var(--dark); color:#eaf4f0; font:14px/1.6 var(--mono); white-space:pre-wrap; }
+    .prompt { color:#8bd8d3; }
+    .result { color:#f4cd72; font-weight:700; }
+    .controls { display:flex; justify-content:center; gap:9px; align-items:center; margin-top:14px; }
+    .controls button { min-width:72px; padding:9px 12px; border:1px solid #6f8888; border-radius:2px; background:#18363d; color:#edf5f2; font:700 12px/1 var(--mono); cursor:pointer; }
+    .controls button:hover,.controls button:focus-visible { border-color:#8bd8d3; background:#28535a; outline:none; }
+    .controls button:disabled { cursor:default; opacity:.45; }
+    .progress { min-width:72px; color:#edf5f2; font:12px/1 var(--mono); text-align:center; }
+    @media (max-aspect-ratio:4/3),(max-width:800px) {
+      .shell { display:block; padding:0; } .deck { width:100%; aspect-ratio:auto; box-shadow:none; } .slide { min-height:100dvh; height:auto; padding:32px 22px 24px; overflow:visible; } .cover { padding:0; }
+      .cover-main,.two,.three { grid-template-columns:1fr; } .cover-main { padding:42px 26px 24px; } .cover-map,.scope,.trace { grid-template-columns:1fr; } .arrow,.trace-arrow { height:28px; transform:rotate(90deg); } .cover-note { grid-column:auto; } .cover-meta { display:grid; padding:15px 26px; } .header { align-items:start; flex-direction:column; } .intro { max-width:none; text-align:left; } .matrix { grid-template-columns:1fr; } .footer { align-items:start; flex-direction:column; } .path { max-width:none; text-align:left; } h1 { font-size:44px; } h2 { font-size:31px; } .controls { position:sticky; bottom:0; width:100%; margin-top:0; padding:10px 12px; background:#18363d; } .controls button { min-width:0; }
+    }
+    @media (max-width:320px) { .slide { padding:28px 14px 20px; } .cover-main { padding:38px 16px 18px; } .cover-meta { padding:12px 16px; } h1 { font-size:39px; } h2 { font-size:27px; } }
+    @media print { body { background:#fff; } .shell { display:block; padding:0; } .deck { width:100%; aspect-ratio:auto; box-shadow:none; } .slide { display:grid!important; width:100%; min-height:100vh; height:auto; page-break-after:always; } .controls { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="deck" aria-label="How the SaySo theorem works presentation">
+      <section class="slide cover active" aria-label="Title slide">
+        <div class="cover-main"><div><p class="eyebrow">LEAN 4 / THEOREM MECHANICS</p><h1>How the SaySo theorem works</h1><p class="lead">A construction-level walkthrough: radial values, neutral scope, internal derivation, self-substitution, universal completion, and the compiled fixed-point account.</p><p class="source">Formal source: <a href="IncompletenessReal/Basic.lean">IncompletenessReal/Basic.lean</a></p></div><div class="cover-map"><div class="cover-node"><span>START</span><strong>radial construction</strong></div><div class="arrow" aria-hidden="true">&gt;</div><div class="cover-node"><span>CLOSE</span><strong>fixed-point account</strong></div><div class="cover-note">Every layer is represented by a named Lean definition or theorem, then assembled into one concrete completeness certificate.</div></div></div>
+        <div class="cover-meta"><span>CONSTRUCTION, NOT SLOGAN</span><span>ARROWS, SPACE, HOME, END, P</span><span>PRINT READY</span></div>
+      </section>
+
+      <section class="slide" aria-label="The target theorem">
+        <header class="header"><div><p class="eyebrow">01 / THE TARGET</p><h2>The theorem proves a structured account, then packages that account as a certificate.</h2></div><p class="intro">The project does not begin by assuming completeness. It constructs the operations, syntax, proof relation, interpretation, and fixed-point fields the claim requires.</p></header>
+        <div class="content two"><article class="code"><span>COMPILED TARGET</span><pre>def SaySoRepresentedDomainCompleteness : Prop :=
+  Nonempty SaySoCompletenessCertificate
+
+theorem say_so_represented_domain_complete :
+  SaySoRepresentedDomainCompleteness</pre></article><div class="steps"><article><b>01</b><p>Build a radial arithmetic domain with explicit direction and neutral scope.</p></article><article><b>02</b><p>Define internal derivation and recursive interpretation on unified syntax.</p></article><article><b>03</b><p>Complete the self-substituted fixed point and store every result in one certificate.</p></article></div></div>
+        <footer class="footer"><span class="tag">ONE CONCRETE WITNESS</span><span class="path">SaySoCompletenessCertificate - say_so_represented_domain_complete</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Radial unit">
+        <header class="header"><div><p class="eyebrow">02 / THE BASE VALUE</p><h2><code>|1|</code> is modeled as one natural radial value with two directed realizations.</h2></div><p class="intro">The system begins with a typed super-number: natural magnitude one, one unit slot, and retained negative and positive polarity/world fields.</p></header>
+        <div class="content two"><article class="code"><span>BASE CONSTRUCTION</span><pre>def superOneValue : SuperNumber :=
+  { magnitude := 1
+    unitSlots := 1
+    polarities := [.negative, .positive]
+    worlds := [.negative, .positive] }
+
+def radialNaturalUnit := superOneValue</pre></article><div class="three"><article class="panel"><h3>Magnitude</h3><code>magnitude = 1</code><p>The value retains natural magnitude one; it is not identified with classical <code>i</code>.</p></article><article class="panel"><h3>Polarity</h3><code>[-1, +1]</code><p>Negative and positive are directed operational components of one radial unit.</p></article><article class="panel"><h3>Worlds</h3><code>[w-, w+]</code><p>Each directed realization is attached to its matching world branch.</p></article></div></div>
+        <p class="note"><strong>Base rule:</strong> the initial value preserves structure that an unsigned natural projection cannot express. Later operations account for that whole structure.</p>
+        <footer class="footer"><span class="tag">TYPED NATURAL RADIAL UNIT</span><span class="path">superOneValue - radialNaturalUnit - radialUnitFormula</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Directed conjunction and neutral scope">
+        <header class="header"><div><p class="eyebrow">03 / ARITHMETIC SHAPE</p><h2>Whole directed values are conjoined; <code>R</code> records the all-roles neutral scope.</h2></div><p class="intro">The sign belongs to the operational value. The connector <code>&amp;</code> combines two such values. Neutral scope retains both assigned roles even when an opposed result is negative.</p></header>
+        <div class="content two"><div class="scope"><article class="scope-box"><h3>Conjunction</h3><p><code>(+P) &amp; (-Q)</code> retains two values, their direction, and their order.</p><p><code>R = P(out) &amp; Q(out)</code></p></article><div class="arrow" aria-hidden="true">&gt;</div><article class="scope-box"><h3>Resolved branch</h3><p>A directed outcome is calculated only after the conjunction is retained.</p><p><code>(+2) &amp; (-1) = +1</code></p></article></div><article class="facts"><h3>Scope invariant</h3><p><code>R</code> is not replaced by the result magnitude. It is the neutral total containing all assigned outbound and inverse roles.</p><p>For opposed values, the inverse gateway and signed branch remain addressed inside <code>R</code>.</p><p>That retention enables later projection-faithfulness tests.</p></article></div>
+        <footer class="footer"><span class="tag">CONJUNCTION BEFORE PROJECTION</span><span class="path">DirectedOperationalValueConjunctionSyntaxPrinciple - every_directed_operational_conjunction_is_within_neutral_total</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Completed arithmetic">
+        <header class="header"><div><p class="eyebrow">04 / COMPLETED ARITHMETIC</p><h2>Every radial-term pair receives a constructed conjunction result.</h2></div><p class="intro">Arithmetic is closed by construction: given two radial terms, the result is their conjunction term, with an internal derivation and a completed account.</p></header>
+        <div class="content two"><article class="code"><span>CORE OPERATION</span><pre>def radialDerivable (left right result : RadialTerm) : Prop :=
+  result = .conjunction left right
+
+theorem every_radial_conjunction_has_a_derivable_result
+  (left right : RadialTerm) :
+  exists result, radialDerivable left right result</pre></article><div class="rules"><article class="rule"><h3>Input terms</h3><p>Start with any <code>P</code> and <code>Q</code> in <code>RadialTerm</code>.</p></article><article class="rule"><h3>Construct result</h3><p>Choose <code>X = conjunction P Q</code>; derivability is the exact construction relation.</p></article><article class="rule"><h3>Retain scope</h3><p>The conjunction's neutral magnitude counts both operands and supports exact outcome addressing.</p></article></div></div>
+        <p class="note"><strong>Closure field:</strong> <code>SaySoUniversalArithmeticTheorem.every_instance_has_completed_result</code> quantifies this construction over every radial-term pair.</p>
+        <footer class="footer"><span class="tag">CONSTRUCTION IS THE RESULT RULE</span><span class="path">radialDerivable - SaySoUniversalArithmeticTheorem</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Internal proof relation">
+        <header class="header"><div><p class="eyebrow">05 / PROVSAYSO</p><h2>The theorem uses an internal, finite derivation relation over unified SaySo syntax.</h2></div><p class="intro">The proof predicate is not a label pasted onto formulas. It is an inductive Lean relation with a named foundational rule and closure rules.</p></header>
+        <div class="content two"><article class="code"><span>DEFINITION</span><pre>inductive SaySoDerivation :
+  UnifiedRadialSyntax -&gt; Prop where
+  | saySoTheorem | equalityRefl
+  | radialValidity | conjunctionIntro
+  | conjunctionElimLeft | conjunctionElimRight
+
+def PROVSaySo formula := SaySoDerivation formula</pre></article><div class="steps"><article><b>A</b><p><code>saySoTheorem</code> derives the SaySo semantic-layer token.</p></article><article><b>B</b><p><code>radialValidity</code> derives completed radial arithmetic instances.</p></article><article><b>C</b><p>Conjunction introduction and elimination keep compound derivations explicit.</p></article></div></div>
+        <footer class="footer"><span class="tag">INTERNAL PROVABILITY</span><span class="path">SaySoDerivation - PROVSaySo - PROVSaySo_say_so</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Interpretation and soundness">
+        <header class="header"><div><p class="eyebrow">06 / MEANING</p><h2>Every internal derivation is checked against the recursive SaySo interpretation.</h2></div><p class="intro">Unified syntax has semantic clauses for equality, conjunction, negation, quantifiers, proof predicates, and the SaySo token itself.</p></header>
+        <div class="content two"><div class="trace"><article class="trace-node"><h3>Syntax</h3><p>A formula is built in <code>UnifiedRadialSyntax</code>.</p><code>unifyRadialFormula</code></article><div class="trace-arrow" aria-hidden="true">&gt;</div><article class="trace-node"><h3>Derivation</h3><p>The formula receives a finite proof object.</p><code>PROVSaySo formula</code></article><div class="trace-arrow" aria-hidden="true">&gt;</div><article class="trace-node"><h3>Interpretation</h3><p>Soundness yields recursive truth under every neutral environment.</p><code>saySoInterprets environment formula</code></article></div><article class="facts"><h3>Soundness theorem</h3><p><code>say_so_derivation_sound</code> proves:</p><p><code>PROVSaySo formula -&gt; saySoInterprets environment formula</code></p><p>This is the bridge from an internal proof object to project-defined semantics.</p></article></div>
+        <footer class="footer"><span class="tag">DERIVATION HAS A SEMANTIC CHECK</span><span class="path">saySoInterprets - SaySoTruth - say_so_derivation_sound</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Exact semantic completeness">
+        <header class="header"><div><p class="eyebrow">07 / EXACT EQUATIONS</p><h2>For each derivable radial equation, interpreted truth and internal provability coincide.</h2></div><p class="intro">This equivalence is deliberately scoped to exact formulas <code>P &amp; Q = X</code> with the displayed derivability premise, not arbitrary syntax.</p></header>
+        <div class="content two"><article class="code"><span>BICONDITIONAL</span><pre>theorem say_so_radial_equation_semantic_complete
+  (environment) (P Q X : RadialTerm)
+  (equation : radialDerivable P Q X) :
+  saySoInterprets environment (P &amp; Q = X) &lt;-&gt;
+  PROVSaySo (P &amp; Q = X)</pre></article><div class="rules"><article class="rule"><h3>Exactness</h3><p>The premise identifies <code>X</code> with the constructed conjunction result.</p></article><article class="rule"><h3>Forward direction</h3><p>The canonical conjunction has an internal <code>radialValidity</code> derivation.</p></article><article class="rule"><h3>Reverse direction</h3><p>Derivation soundness supplies the corresponding interpretation.</p></article></div></div>
+        <footer class="footer"><span class="tag">INTERPRETATION IFF PROVABILITY</span><span class="path">say_so_radial_equation_semantic_complete</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Recursive self account">
+        <header class="header"><div><p class="eyebrow">08 / SELF-ACCOUNT</p><h2>SaySo represents its own theorem token, code, derivation, interpretation, and completed scope in one object.</h2></div><p class="intro">The recursive meta-account fixes a concrete witness. It does not leave theorem syntax, code, or proof predicate as unspecified existential placeholders.</p></header>
+        <div class="content two"><article class="code"><span>RECURSIVE META-ACCOUNT FIELDS</span><pre>structure SaySoRecursiveMetaAccount where
+  theorem_syntax; theorem_code
+  semantic_account : SaySo
+  internal_derivation : PROVSaySo theorem_syntax
+  theorem_is_interpreted : forall environment, ...
+  self_proof_predicate_is_interpreted : ...
+  completed_reduction; completed_scope_account</pre></article><div class="steps"><article><b>01</b><p>The object-language token is <code>saySoSemanticLayerSyntax</code>.</p></article><article><b>02</b><p><code>PROVSaySo_say_so</code> supplies its internal derivation.</p></article><article><b>03</b><p>The code and proof predicate are interpreted, and the token reduces to a completed radial conjunction.</p></article></div></div>
+        <p class="note"><strong>Tautological closure:</strong> <code>say_so_tautological_definition</code> proves all concrete fields of this recursive account together.</p>
+        <footer class="footer"><span class="tag">ONE TOKEN, ONE CODE, ONE ACCOUNT</span><span class="path">SaySoRecursiveMetaAccount - saySoTautologicalDefinition</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Diagonal construction">
+        <header class="header"><div><p class="eyebrow">09 / DIAGONALIZATION</p><h2>The fixed point is built by actual substitution, then completed at its exact code.</h2></div><p class="intro">The implementation begins with a negated-provability template, substitutes the template's own code, and records the resulting sentence and code explicitly.</p></header>
+        <div class="content two"><div class="trace"><article class="trace-node"><h3>Template</h3><p>Begin with negated provability of the free variable.</p><code>not provable(variable 0)</code></article><div class="trace-arrow" aria-hidden="true">&gt;</div><article class="trace-node"><h3>Substitute code</h3><p>Insert the code of the template into its own free variable.</p><code>substitute (codeFormula diagonalTemplate)</code></article><div class="trace-arrow" aria-hidden="true">&gt;</div><article class="trace-node"><h3>Fixed sentence</h3><p>The output is a concrete negated-provability sentence with retained code.</p><code>selfSubstitutedSentence</code></article></div><article class="facts"><h3>Exact output</h3><p><code>selfSubstitutedSentence = not provable(numeral(codeFormula diagonalTemplate))</code></p><p><code>SelfSubstitutedSentenceCompletion</code> requires both its exact projection and its completed radial equation account.</p></article></div>
+        <footer class="footer"><span class="tag">SUBSTITUTE, CODE, COMPLETE</span><span class="path">diagonalTemplate - selfSubstitutedSentence - SelfSubstitutedSentenceCompletion</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Universal Godel projection completion">
+        <header class="header"><div><p class="eyebrow">10 / UNIVERSAL COMPLETION</p><h2>Every modeled Godel formula receives a natural projection and a completed radial account.</h2></div><p class="intro">The natural code is retained rather than discarded. SaySo adds neutral, directed, superposed, outbound, and inverse accounting to that projected relation.</p></header>
+        <div class="content two"><article class="code"><span>UNIVERSAL CLAIM</span><pre>def GodelProjectionUniversalCompletion : Prop :=
+  forall formula : GodelFormula,
+    exists P Q X : Neutral,
+      GodelProjection formula P Q X and
+      CompletedRadialEquationAccount P Q X
+
+theorem godel_projection_universal_completion</pre></article><div class="rules"><article class="rule"><h3>Retain code</h3><p>Use <code>P = 0</code>, <code>Q = codeFormula formula</code>, and <code>X = codeFormula formula</code>.</p></article><article class="rule"><h3>Add account</h3><p>The relation gains a completed radial equation account, not only an unsigned numerical equality.</p></article><article class="rule"><h3>Refute failure</h3><p><code>godel_projection_universal_completion_failure_refuted</code> negates the direct failure of universal completion.</p></article></div></div>
+        <footer class="footer"><span class="tag">FORMULA CODE IS RETAINED</span><span class="path">GodelProjectionUniversalCompletion - godel_projection_universal_completion</span></footer>
+      </section>
+
+      <section class="slide" aria-label="The fixed point bundle">
+        <header class="header"><div><p class="eyebrow">11 / THE BUNDLE</p><h2>The fixed-point theorem is a six-part conjunction, not one isolated diagonal sentence.</h2></div><p class="intro">Each field is built earlier in the development. The final theorem joins them without assuming an incompleteness conclusion as a premise.</p></header>
+        <div class="content two"><div class="bundle"><div><b>01</b><span>Consistency-constrained completed derivability</span></div><div><b>02</b><span>A completed result for every radial-term pair</span></div><div><b>03</b><span>Universal Godel-projection completion</span></div><div><b>04</b><span>Refutation of universal-completion failure</span></div><div><b>05</b><span>Completion of the exact self-substituted sentence</span></div><div><b>06</b><span>Tautological recursive SaySo self-account</span></div></div><article class="claim"><h3>Compiled proposition</h3><code>SaySoFixedPointRefutation</code><p><code>say_so_fixed_point_refutation</code> constructs all six fields from the prior arithmetic, syntax, proof, interpretation, projection, and recursion results.</p></article></div>
+        <footer class="footer"><span class="tag">THE ASSEMBLY POINT</span><span class="path">SaySoFixedPointRefutation - say_so_fixed_point_refutation</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Completeness certificate">
+        <header class="header"><div><p class="eyebrow">12 / CERTIFICATE</p><h2>The certificate preserves the construction as inspectable fields.</h2></div><p class="intro">Rather than compressing the result into a single opaque assertion, the final object exposes arithmetic, scope, semantic, syntax, truth, and fixed-point components separately.</p></header>
+        <div class="content two"><div class="matrix"><strong>ARITHMETIC + SCOPE</strong><strong>SYNTAX + FIXED POINT</strong><p><code>universal_arithmetic</code>, consistent derivability, conjunction syntax, neutral-scope containment, retained inverse gateways</p><p><code>universal_godel_projection_completion</code>, unified scope account, truth biconditional, self-account, fixed-point completion</p><p>Exact equation semantics, sufficient neutral-scope extension, and subdivision/substitution closure</p><p>Every field is supplied by a named theorem or construction in <code>Basic.lean</code></p></div><article class="facts"><h3>What the witness means</h3><p><code>saySoCompletenessCertificate</code> inhabits the structure.</p><p>Therefore <code>Nonempty SaySoCompletenessCertificate</code> is proven as the represented-domain completeness claim.</p><p>The certificate is limited to the formalized represented domain and named structures in this project.</p></article></div>
+        <footer class="footer"><span class="tag">STRUCTURED COMPLETENESS</span><span class="path">SaySoCompletenessCertificate - saySoCompletenessCertificate</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Compiled conclusion">
+        <header class="header"><div><p class="eyebrow">13 / CONCLUSION</p><h2>The modeled incompleteness conclusion for SaySo is negated by the constructed fixed-point account.</h2></div><p class="intro">This final step is short because the earlier construction has already supplied the required witness.</p></header>
+        <div class="content two"><article class="code"><span>MODELED CONCLUSION REFUTATIONS</span><pre>def GodelIncompletenessConclusionForSaySo : Prop :=
+  not SaySoFixedPointRefutation
+
+theorem godel_incompleteness_conclusion_for_say_so_refuted :
+  not GodelIncompletenessConclusionForSaySo := by
+  intro conclusion
+  exact conclusion say_so_fixed_point_refutation</pre></article><div class="rules"><article class="rule"><h3>What has been shown</h3><p>The fixed-point account is constructed and checked inside the formal SaySo model.</p></article><article class="rule"><h3>Church-style conclusion</h3><p><code>church_undecidability_conclusion_for_say_so_refuted</code> negates the modeled claim that the diagonal fixed point, its effective decision, SaySo decidability, and the fixed-point refutation cannot coexist.</p></article><article class="rule"><h3>Boundary</h3><p>This project-scoped conclusion does not claim to refute Church's theorem in its historical domain; claims about external systems require their own exact language and hypotheses.</p></article></div></div>
+        <footer class="footer"><span class="tag">CONSTRUCTED ACCOUNT IMPLIES NEGATION</span><span class="path">godel_incompleteness_conclusion_for_say_so_refuted</span></footer>
+      </section>
+
+      <section class="slide" aria-label="Reproduce the construction">
+        <header class="header"><div><p class="eyebrow">14 / REPRODUCE</p><h2>The construction is inspectable in source and compiled by Lean.</h2></div><p class="intro">The deck describes project-defined objects; the formal source remains authoritative for exact definitions and proofs.</p></header>
+        <div class="content two"><article class="terminal"><span class="prompt">PS project-root&gt;</span> C:\Users\theqi\.elan\bin\lake.exe build
+
+<span class="result">Build completed successfully (10 jobs).</span>
+
+<span class="prompt">PS project-root&gt;</span> C:\Users\theqi\.elan\bin\lake.exe exe incompletenessreal
+
+<span class="result">All four scope-transfer witnesses verified: true</span>
+<span class="result">All four scope-transfer witnesses verified: true</span></article><div class="rules"><article class="rule"><h3>Mechanics deck</h3><p>This deck follows the construction from <code>superOneValue</code> to <code>say_so_fixed_point_refutation</code>.</p></article><article class="rule"><h3><a href="SaySo-Completion-Presentation.html">Completion deck</a></h3><p>Provides a broader presentation of radial arithmetic and the certificate.</p></article><article class="rule"><h3><a href="SaySo-Four-Theorem-Scope-Transfer-Refutation-Presentation.html">Refutation deck</a></h3><p>Explains the direct conclusion refutation and separate scope-transfer analysis.</p></article></div></div>
+        <footer class="footer"><span class="tag">SOURCE, BUILD, EXECUTABLE</span><span class="path">IncompletenessReal/Basic.lean - Main.lean</span></footer>
+      </section>
+    <section class="slide" aria-label="Current build final edits">
+      <header class="header"><div><p class="eyebrow">FINAL EDITS / CURRENT BUILD</p><h2>The completed Super Number account derives its operational values and the public theorem closure remains axiom-free.</h2></div><p class="intro">This update records the checked source state without treating generated Lean metadata as part of the public theorem dependency closure.</p></header>
+      <div class="content three"><article class="panel"><h3>Operational derivation</h3><p><code>super_number_operational_derivation_account</code> derives <code>-1</code>, <code>+1</code>, and <code>|1|</code> from the canonical Super Number.</p></article><article class="panel"><h3>Constructive equality use</h3><p><code>operational_value_superposed_eq_iff</code> supplies an axiom-free constructor-equivalence theorem for authored proofs.</p></article><article class="panel"><h3>Audit boundary</h3><p>The public closure has no axioms. Auto-generated <code>*.injEq</code> helpers retain <code>propext</code> outside that closure.</p></article></div>
+      <footer class="footer"><span class="tag">CURRENT CHECKED SOURCE</span><span class="path">Basic.lean - MainAxiomProbe.lean</span></footer>
+    </section>
+    </main>
+    <nav class="controls" aria-label="Presentation controls"><button id="previous" type="button" title="Previous slide">Prev</button><span id="progress" class="progress" aria-live="polite"></span><button id="next" type="button" title="Next slide">Next</button><button id="print" type="button" title="Print presentation">Print</button></nav>
+  </div>
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const previous = document.querySelector('#previous');
+      const next = document.querySelector('#next');
+      const print = document.querySelector('#print');
+      const progress = document.querySelector('#progress');
+      let activeIndex = 0;
+      const showSlide = (index) => {
+        activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach((slide, slideIndex) => { const active = slideIndex === activeIndex; slide.classList.toggle('active', active); slide.setAttribute('aria-hidden', String(!active)); });
+        previous.disabled = activeIndex === 0;
+        next.disabled = activeIndex === slides.length - 1;
+        progress.textContent = `${activeIndex + 1} / ${slides.length}`;
+        document.title = `How the SaySo Theorem Works - ${activeIndex + 1}/${slides.length}`;
+      };
+      previous.addEventListener('click', () => showSlide(activeIndex - 1));
+      next.addEventListener('click', () => showSlide(activeIndex + 1));
+      print.addEventListener('click', () => window.print());
+      document.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (['ArrowRight','ArrowDown',' ','PageDown'].includes(event.key)) { event.preventDefault(); showSlide(activeIndex + 1); }
+        if (['ArrowLeft','ArrowUp','PageUp'].includes(event.key)) { event.preventDefault(); showSlide(activeIndex - 1); }
+        if (event.key === 'Home') showSlide(0);
+        if (event.key === 'End') showSlide(slides.length - 1);
+        if (event.key.toLowerCase() === 'p') window.print();
+      });
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>

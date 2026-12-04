@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaySo Lean Certification Final</title>
+<style>
+ :root{--paper:#f6f7f1;--ink:#14343a;--muted:#56666a;--line:#bbc9c3;--teal:#007d79;--coral:#c65a42;--gold:#a77516;--dark:#17373d;--mint:#ddefe9;--rose:#f8e3dc;--sun:#f8efcf;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Aptos","Segoe UI",Tahoma,sans-serif;--mono:"Cascadia Mono","Aptos Mono",Consolas,monospace}*{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:#17383e;color:var(--ink);font-family:var(--sans)}button{font:inherit}a{color:inherit;text-decoration-color:var(--teal);text-underline-offset:3px}.shell{display:grid;min-height:100dvh;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:24px}.deck{width:min(100%,calc(100dvh * 1.777777));aspect-ratio:16/9;box-shadow:0 24px 60px rgba(0,0,0,.35)}.slide{--accent:var(--teal);display:none;position:relative;width:100%;height:100%;overflow:hidden;padding:44px 58px 38px;background:var(--paper);border:1px solid #d7e2dd;grid-template-rows:auto minmax(0,1fr) auto;gap:20px}.slide.active{display:grid}.slide:before{position:absolute;top:0;right:0;width:35%;height:10px;content:"";background:var(--accent)}.slide:after{position:absolute;right:28px;bottom:28px;width:88px;height:88px;content:"";border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);pointer-events:none}h1,h2,h3,p,pre{margin:0}h1,h2{font-family:var(--serif);letter-spacing:0}h1{max-width:700px;font-size:61px;line-height:.96}h2{max-width:840px;font-size:38px;line-height:1.03}h3{font:700 14px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase}code,pre{font-family:var(--mono);overflow-wrap:anywhere}.cover{--accent:var(--gold);padding:0;grid-template-rows:1fr auto;gap:0}.cover:before{width:52%;height:14px}.cover:after{right:62px;bottom:58px;width:160px;height:160px;border-width:2px}.cover-main{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:44px;align-items:center;padding:54px 64px 26px}.cover-meta{display:flex;justify-content:space-between;gap:18px;padding:16px 64px 20px;border-top:1px solid var(--line);color:var(--muted);font:12px/1.35 var(--mono)}.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:var(--accent);font:700 12px/1 var(--mono);letter-spacing:.14em}.eyebrow:before{width:29px;height:2px;content:"";background:currentColor}.lead{max-width:580px;margin-top:25px;color:var(--muted);font:20px/1.42 var(--serif)}.source{margin-top:25px;font:13px/1.48 var(--mono)}.seal{display:grid;place-items:center;align-content:center;gap:15px;min-height:315px;padding:32px;border:2px solid var(--ink);background:#e8f1ed;text-align:center}.seal-ring{display:grid;place-items:center;width:155px;height:155px;border:2px solid var(--teal);border-radius:50%;outline:9px solid #e8f1ed;box-shadow:0 0 0 1px var(--teal)}.seal-ring strong{display:block;color:var(--teal);font:700 24px/1.02 var(--serif)}.seal-ring span{display:block;margin-top:8px;color:var(--muted);font:700 10px/1.2 var(--mono);letter-spacing:.12em}.seal p{color:var(--muted);font:14px/1.4 var(--sans)}.header{display:flex;justify-content:space-between;gap:30px;align-items:end}.intro{max-width:390px;color:var(--muted);font:15px/1.4 var(--serif);text-align:right}.content{display:grid;min-width:0;min-height:0}.slide>*,.content>*,.cover-main>*{min-width:0}.footer{display:flex;justify-content:space-between;gap:20px;align-items:end;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font:11px/1.3 var(--mono)}.tag{color:var(--accent);font-weight:700;letter-spacing:.08em}.path{max-width:66%;text-align:right;overflow-wrap:anywhere}.two{grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.claim{display:grid;align-content:center;padding:30px;border-top:7px solid var(--gold);background:var(--dark);color:#f5f7f4}.claim h3{color:#f2ca72}.claim code{margin-top:17px;color:#8edbd5;font:700 17px/1.34 var(--mono)}.claim p{margin-top:18px;color:#dce9e5;font:16px/1.42 var(--serif)}.panel{--accent:var(--teal);display:grid;gap:12px;padding:22px;border-top:7px solid var(--accent);border-bottom:1px solid var(--line);background:var(--mint)}.panel:nth-child(2){--accent:var(--gold);background:var(--sun)}.panel:nth-child(3){--accent:var(--coral);background:var(--rose)}.panel h3,.step h3{font:700 21px/1.08 var(--serif);letter-spacing:0;text-transform:none}.panel p,.step p{color:var(--muted);font:14px/1.4 var(--sans)}.panel code{color:var(--accent);font-weight:700}.steps{display:grid;border:1px solid var(--line);background:var(--line)}.step{display:grid;grid-template-columns:43px 1fr;gap:14px;align-items:center;min-height:74px;padding:13px 17px;background:var(--paper)}.step b{color:var(--accent);font:700 18px/1 var(--mono)}.step p{font-size:14px;line-height:1.36}.terminal{padding:24px;border-top:7px solid var(--teal);background:var(--dark);color:#eaf4f0;font:14px/1.6 var(--mono);white-space:pre-wrap}.prompt{color:#8bd8d3}.result{color:#f4cd72;font-weight:700}.matrix{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--line)}.matrix>*{padding:18px;background:var(--paper)}.matrix strong{background:var(--dark);color:#f1f6f2;font:700 11px/1.25 var(--mono);letter-spacing:.05em}.matrix p{color:var(--muted);font:14px/1.38 var(--sans)}.note{padding:15px 18px;border-left:5px solid var(--accent);background:#e8f0ed;color:var(--muted);font:14px/1.42 var(--serif)}.note strong{color:var(--ink)}.controls{display:flex;justify-content:center;gap:9px;align-items:center;margin-top:14px}.controls button{min-width:72px;padding:9px 12px;border:1px solid #6f8888;border-radius:2px;background:#17383e;color:#edf5f2;font:700 12px/1 var(--mono);cursor:pointer}.controls button:hover,.controls button:focus-visible{border-color:#8bd8d3;background:#28565b;outline:none}.controls button:disabled{cursor:default;opacity:.45}.progress{min-width:72px;color:#edf5f2;font:12px/1 var(--mono);text-align:center}@media(max-aspect-ratio:4/3),(max-width:800px){.shell{display:block;padding:0}.deck{width:100%;aspect-ratio:auto;box-shadow:none}.slide{min-height:100dvh;height:auto;padding:32px 22px 24px;overflow:visible}.cover{padding:0}.cover-main,.two,.three,.matrix{grid-template-columns:1fr}.cover-main{padding:42px 26px 24px}.cover-meta{display:grid;padding:15px 26px}.header{align-items:start;flex-direction:column}.intro{max-width:none;text-align:left}.footer{align-items:start;flex-direction:column}.path{max-width:none;text-align:left}h1{font-size:45px}h2{font-size:31px}.controls{position:sticky;bottom:0;width:100%;margin-top:0;padding:10px 12px;background:#17383e}.controls button{min-width:0}}@media(max-width:320px){.slide{padding:28px 14px 20px}.cover-main{padding:38px 16px 18px}.cover-meta{padding:12px 16px}h1{font-size:39px}h2{font-size:27px}}@media print{body{background:#fff}.shell{display:block;padding:0}.deck{width:100%;aspect-ratio:auto;box-shadow:none}.slide{display:grid!important;width:100%;min-height:100vh;height:auto;page-break-after:always}.controls{display:none}}
+ </style>
+</head>
+<body>
+<div class="shell">
+<main class="deck" aria-label="SaySo Lean certification presentation">
+ <section class="slide cover active" aria-label="Title slide">
+<div class="cover-main">
+<div>
+<p class="eyebrow">OFFICIAL PROJECT CERTIFICATION / FINAL</p>
+<h1>SaySo formal theorem</h1>
+<p class="lead">Lean Certified: the final theorem package compiles with represented-domain completeness, global syntactic consistency, derivation soundness, and an executable completed-account decision.</p>
+<p class="source">Certification basis: <a href="VERIFICATION_STATEMENT.md">VERIFICATION_STATEMENT.md</a>
+</p>
+</div>
+<article class="seal">
+<div class="seal-ring">
+<div>
+<strong>LEAN<br>CERTIFIED</strong>
+<span>PROJECT FORMAL ARTIFACT</span>
+</div>
+</div>
+<p>Certified scope: the exact checked Lean source and declarations documented in this record.</p>
+</article>
+</div>
+<div class="cover-meta">
+<span>LEAN 4 v4.33.1</span>
+<span>ARROWS, SPACE, HOME, END, P</span>
+<span>DEVELOPMENT CERTIFICATION</span>
+</div>
+</section>
+ <section class="slide" aria-label="Certification declaration">
+<header class="header">
+<div>
+<p class="eyebrow">01 / DECLARATION</p>
+<h2>This record declares the SaySo formal artifact Lean Certified at its stated project scope.</h2>
+</div>
+<p class="intro">“Lean Certified” here means the named declarations compile and their proof terms are accepted by the pinned Lean type checker. It is not a claim of external institutional endorsement.</p>
+</header>
+<div class="content two">
+<article class="claim">
+<h3>CERTIFIED LEAN CLOSURE</h3>
+<code>theorem say_so_final_theorem_closed :
+  SaySoFinalTheoremConclusion</code>
+<p>The project compiles a concrete proof of the public conjunction selected from its final theorem package.</p>
+</article>
+<div class="steps">
+<article class="step">
+<b>A</b>
+<p>The theorem package is constructed from named prior declarations.</p>
+</article>
+<article class="step">
+<b>B</b>
+<p>The closure theorem projects represented-domain completeness, terminal-zero production semantics, global syntactic consistency, a conjunction decision theorem, a world-indexed effective decision, and the fixed-point results.</p>
+</article>
+<article class="step">
+<b>C</b>
+<p>All terms type-check together under the pinned environment.</p>
+</article>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">CERTIFIED DECLARATION</span>
+<span class="path">SaySoFinalTheorem - say_so_final_theorem_closed</span>
+</footer>
+</section>
+ <section class="slide" aria-label="What is certified">
+<header class="header">
+<div>
+<p class="eyebrow">02 / CERTIFIED CONTENT</p>
+<h2>The certification covers a concrete package of definitions, constructions, and proofs.</h2>
+</div>
+<p class="intro">It is not a single slogan. The package has explicit fields for derivability, semantics, self-accounting, formula completion, final closure, and the project-defined conclusion results.</p>
+</header>
+<div class="content three">
+<article class="panel">
+<h3>Formal system</h3>
+<code>Basic.lean</code>
+<p>Radial values, operations, neutral scope, unified syntax, derivation relation, and a biconditional-carrying <code>PROVSaySo</code> predicate compile together.</p>
+</article>
+<article class="panel">
+<h3>Final package</h3>
+<code>SaySoFinalTheorem</code>
+<p>The final theorem ties completeness, global consistency, soundness, self-accounting, fixed-point completion, and effective decision fields to named supplying declarations.</p>
+</article>
+<article class="panel">
+<h3>Public closure</h3>
+<code>SaySoFinalTheoremConclusion</code>
+<p>The project proves the exact conjunction shown in the final closure theorem.</p>
+</article>
+</div>
+<footer class="footer">
+<span class="tag">EXACT SOURCE, EXACT TYPES</span>
+<span class="path">THEOREM_DEPENDENCY_MANIFEST.md</span>
+</footer>
+</section>
+ <section class="slide" aria-label="Certification evidence">
+<header class="header">
+<div>
+<p class="eyebrow">03 / EVIDENCE</p>
+<h2>The certification is reproducible from the pinned environment.</h2>
+</div>
+<p class="intro">The project verifier checks the toolchain, compiles the Lake targets, runs the witness binary, and can verify published presentation hashes.</p>
+</header>
+<div class="content two">
+<article class="terminal">
+<span class="prompt">PS project-root&gt;</span> powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-release.ps1 -AllowDirty -VerifyArtifacts
+
+<span class="result">Build completed successfully (10 jobs).</span>
+<span class="result">Finite syntax-loss witness verified: true</span>
+<span class="result">Canonical diagonal completed-account decision: true</span>
+<span class="result">Distinct completed-account decision: false</span>
+<span class="result">All four scope-transfer witnesses verified: true</span>
+<span class="result">Public and diagonal dependency audits: no axioms.</span>
+<span class="result">Whole-build audit: nonpublic declarations retain axiom dependencies.</span>
+<span class="result">Release verification completed successfully.</span>
+</article>
+<div class="steps">
+<article class="step">
+<b>1</b>
+<p>Reads <code>lean-toolchain</code>: <code>leanprover/lean4:v4.33.1</code>.</p>
+</article>
+<article class="step">
+<b>2</b>
+<p>Runs Lake build against all project targets.</p>
+</article>
+<article class="step">
+<b>3</b>
+<p>Runs the compiled witness executable and requires both named witness outputs.</p>
+</article>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">REPRODUCIBLE CERTIFICATION EVIDENCE</span>
+<span class="path">scripts/verify-release.ps1 - RELEASE_MANIFEST.md</span>
+</footer>
+</section>
+ <section class="slide" aria-label="Whole-build foundation audit">
+<header class="header">
+<div>
+<p class="eyebrow">04 / FOUNDATION AUDIT</p>
+<h2>The complete build is not yet axiom-free; the certified public closure is.</h2>
+</div>
+<p class="intro">A mechanical Lean environment audit distinguishes the axiom-free final theorem closure from the nonpublic declarations that remain outside it.</p>
+</header>
+<div class="content two">
+<article class="claim">
+<h3>BUILD-WIDE KERNEL RESULT</h3>
+<code>import Lean
+import Main
+
+audit_project_axioms
+
+complete build: dependencies found
+public final closure: no axioms</code>
+<p>The complete build retains nonpublic declarations whose kernel dependency closures include <code>propext</code>, and some include <code>Quot.sound</code>. The public final theorem and diagonal audit roots remain axiom-free.</p>
+</article>
+<div class="steps">
+<article class="step">
+<b>1</b>
+<p>The audit imports <code>Main</code>, which covers the complete <code>IncompletenessReal</code> library and executable entry point.</p>
+</article>
+<article class="step">
+<b>2</b>
+<p>It compares that environment to a <code>Lean</code> baseline and enumerates every project-introduced declaration, including generated inductive declarations.</p>
+</article>
+<article class="step">
+<b>3</b>
+<p><code>Lean.collectAxioms</code> therefore prevents the certification from extending its axiom-free claim beyond the audited public theorem closure.</p>
+</article>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">WHOLE BUILD AUDITED; PUBLIC CLOSURE CERTIFIED</span>
+<span class="path">EnvironmentAxiomAudit.lean - Lean.collectAxioms</span>
+</footer>
+</section>
+ <section class="slide" aria-label="Independent verification">
+<header class="header">
+<div>
+<p class="eyebrow">04 / INDEPENDENT CHECK</p>
+<h2>The Lean source can be reviewed without relying on this workspace’s build output.</h2>
+</div>
+<p class="intro">The source-only audit export contains Lean source, Lake configuration, pinned toolchain, the executable witness entry point, and an independent verifier without Git metadata or compiled artifacts.</p>
+</header>
+<div class="content two">
+<article class="claim">
+<h3>AUDIT EXPORT</h3>
+<code>SaySo-Lean-Independent-
+Verification-Export.zip</code>
+<p>Extract the bundle and run its own verifier. The published SHA-256 is recorded alongside the export.</p>
+</article>
+<div class="steps">
+<article class="step">
+<b>A</b>
+<p>Read definitions and proofs in <code>IncompletenessReal/Basic.lean</code>.</p>
+</article>
+<article class="step">
+<b>B</b>
+<p>Trace the package fields with <code>THEOREM_DEPENDENCY_MANIFEST.md</code>.</p>
+</article>
+<article class="step">
+<b>C</b>
+<p>Run <code>verify-independent.ps1</code> against the pinned toolchain.</p>
+</article>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">AUDITABLE FORMAL ARTIFACT</span>
+<span class="path">INDEPENDENT_VERIFICATION.md</span>
+</footer>
+</section>
+ <section class="slide" aria-label="Certification scope">
+<header class="header">
+<div>
+<p class="eyebrow">05 / SCOPE</p>
+<h2>Lean certification is exact about checked formal claims and intentionally bounded beyond them.</h2>
+</div>
+<p class="intro">This boundary is part of the certification, not a qualification added afterward: it tells a reader what Lean has established and what remains an interpretive or external-review question.</p>
+</header>
+<div class="content matrix">
+<strong>LEAN CERTIFIED HERE</strong>
+<strong>NOT CLAIMED BY THIS CERTIFICATE</strong>
+<p>The source declarations, biconditional-carrying proof predicate, theorem package, and public closure proposition type-check under the recorded Lean toolchain.</p>
+<p>Institutional endorsement, peer review, or agreement by an external mathematical body.</p>
+<p>The two executable witnesses and listed presentation bytes match the project verification procedure.</p>
+<p>That the project definitions are the only possible interpretation of informal mathematical language.</p>
+<p>The historical-interface module has the scope encoded in its Lean source.</p>
+<p>A new proof of a historical Goedel or Tarski theorem outside the project-defined model.</p>
+</div>
+<footer class="footer">
+<span class="tag">BOUNDARIES PRESERVED</span>
+<span class="path">VERIFICATION_STATEMENT.md</span>
+</footer>
+</section>
+ <section class="slide" aria-label="Release status">
+<header class="header">
+<div>
+<p class="eyebrow">06 / RELEASE STATUS</p>
+<h2>The current certification is a development certification pending a clean tagged release.</h2>
+</div>
+<p class="intro">The formal proof compiles now. Publication-level identity additionally requires a clean Git worktree, an annotated tag, a commit identifier, and the recorded successful CI result.</p>
+</header>
+<div class="content two">
+<div class="steps">
+<article class="step">
+<b>1</b>
+<p>Commit the intended source and artifact set.</p>
+</article>
+<article class="step">
+<b>2</b>
+<p>Run release verification without <code>-AllowDirty</code>.</p>
+</article>
+<article class="step">
+<b>3</b>
+<p>Create and record an annotated tag and full commit hash.</p>
+</article>
+<article class="step">
+<b>4</b>
+<p>Publish the CI run URL and UTC build time with the release.</p>
+</article>
+</div>
+<article class="claim">
+<h3>CURRENT MARK</h3>
+<code>LEAN CERTIFIED
+DEVELOPMENT ARTIFACT</code>
+<p>The certification identifies a compiled project state. A tagged release makes that state externally referable without changing what Lean verified.</p>
+</article>
+</div>
+<footer class="footer">
+<span class="tag">RELEASE IDENTITY IS SEPARATE</span>
+<span class="path">RELEASE_MANIFEST.md</span>
+</footer>
+</section>
+ <section class="slide" aria-label="Certification statement">
+<header class="header">
+<div>
+<p class="eyebrow">07 / CERTIFICATION STATEMENT</p>
+<h2>Official project statement.</h2>
+</div>
+<p class="intro">The statement below is the appropriate use of “Lean Certified” for this repository: it identifies the certifying mechanism, exact artifact, and scope.</p>
+</header>
+<div class="content two">
+<article class="claim">
+<h3>STATEMENT</h3>
+<code>The SaySo project formal theorem is
+Lean Certified under
+leanprover/lean4:v4.33.1.
+
+The certified artifact defines
+PROVSaySo formula as a finite derivation
+plus a carried self-accounting biconditional,
+and constructs
+say_so_final_theorem_closed :
+SaySoFinalTheoremConclusion.</code>
+<p>Certification is based on successful type checking of the project’s exact Lean definitions and proof terms, together with the documented reproducible verification procedure.</p>
+</article>
+<div class="steps">
+<article class="step">
+<b>Q</b>
+<p>Certification subject: the project-defined SaySo theorem, its biconditional-carrying proof predicate, and its named closure proposition.</p>
+</article>
+<article class="step">
+<b>V</b>
+<p>Verification authority: the pinned Lean kernel/type checker running the project source.</p>
+</article>
+<article class="step">
+<b>B</b>
+<p>Boundary: no claim of external peer-review certification or historical-theorem proof beyond the source’s stated scope.</p>
+</article>
+</div>
+</div>
+<footer class="footer">
+<span class="tag">LEAN CERTIFIED, SCOPE DECLARED</span>
+<span class="path">VERIFICATION_STATEMENT.md - SaySoFinalTheoremConclusion</span>
+</footer>
+</section>
+<section class="slide" aria-label="Current build final edits">
+<header class="header"><div><p class="eyebrow">FINAL EDITS / CURRENT CERTIFICATION</p><h2>The current public certification includes the compiled Super Number account and Church-style conclusion refutation.</h2></div><p class="intro">The focused audit distinguishes axiom-free authored declarations from unrelated generated helpers in the imported environment.</p></header>
+<div class="content three"><article class="panel"><h3>Super Number</h3><p><code>super_number_operational_derivation_account</code> constructs negative, positive, and superposed operational outcomes from <code>superOneValue</code>.</p></article><article class="panel"><h3>Church conclusion</h3><p><code>church_undecidability_conclusion_for_say_so_refuted</code> is the axiom-free, SaySo-scoped refutation of the modeled Church-style conclusion.</p></article><article class="panel"><h3>Exact boundary</h3><p><code>OperationalValue.superposed.injEq</code> remains generated metadata with <code>propext</code>; it is not a dependency of the certified closure.</p></article></div>
+<footer class="footer"><span class="tag">CURRENT FOCUSED AXIOM AUDIT</span><span class="path">MainAxiomProbe.lean</span></footer>
+</section>
+</main>
+<nav class="controls" aria-label="Presentation controls">
+<button id="previous" type="button" title="Previous slide">Prev</button>
+<span id="progress" class="progress" aria-live="polite">
+</span>
+<button id="next" type="button" title="Next slide">Next</button>
+<button id="print" type="button" title="Print presentation">Print</button>
+</nav>
+</div>
+<script>(()=>{const slides=[...document.querySelectorAll('.slide')],previous=document.querySelector('#previous'),next=document.querySelector('#next'),print=document.querySelector('#print'),progress=document.querySelector('#progress');let index=0;const show=n=>{index=Math.max(0,Math.min(n,slides.length-1));slides.forEach((s,i)=>{const a=i===index;s.classList.toggle('active',a);s.setAttribute('aria-hidden',String(!a))});previous.disabled=index===0;next.disabled=index===slides.length-1;progress.textContent=`${index+1} / ${slides.length}`;document.title=`SaySo Lean Certification - ${index+1}/${slides.length}`};previous.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));print.addEventListener('click',()=>window.print());document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();show(index+1)}if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}if(e.key==='Home'){e.preventDefault();show(0)}if(e.key==='End'){e.preventDefault();show(slides.length-1)}if(e.key.toLowerCase()==='p'){e.preventDefault();window.print()}});show(0)})();</script>
+</body>
+</html>
