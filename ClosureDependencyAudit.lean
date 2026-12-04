@@ -1,0 +1,32 @@
+import IncompletenessReal.Basic
+
+#print axioms Nat.succ_lt_succ
+#print axioms Nat.succ_lt_succ_iff
+#print axioms Nat.succ_sub_succ_eq_sub
+#print axioms Nat.succ.inj
+#print axioms if_pos
+#print axioms if_neg
+#print axioms List.mem_cons_self
+#print axioms List.mem_cons_of_mem
+#print axioms Nat.zero_ne_add_one
+#print axioms Nat.succ_ne_zero
+#print axioms Nat.sub_zero
+#print axioms Nat.zero_add
+#print axioms Nat.succ_add
+#print axioms Nat.add_succ
+
+#print axioms neutral_manifested_by_least_radials
+#print axioms repeated_unit_outcomes_contain_outer_radial
+#print axioms inverse_measurement_is_member_of_completed_unit_scope
+#print axioms same_polarity_conjunction_measures_as_sum
+#print axioms completed_unit_outbound_outcome_is_member_of_scope
+#print axioms every_completed_unit_conjunction_outcome_is_member_of_scope
+#print axioms universal_completed_unit_outcome_membership
+#print axioms every_completed_unit_outcome_has_exact_R_scope_address
+
+#print axioms inherited_opposed_value_is_within_combined_neutral_total
+#print axioms every_directed_operational_conjunction_is_within_neutral_total
+#print axioms neutral_scope_contains_all_outbound_inverse_value_combinations
+#print axioms every_completed_unit_comparison_is_radially_valid
+#print axioms radial_arithmetic_truth_iff_radial_valid
+#print axioms every_completed_unit_comparison_has_radial_arithmetic_truth

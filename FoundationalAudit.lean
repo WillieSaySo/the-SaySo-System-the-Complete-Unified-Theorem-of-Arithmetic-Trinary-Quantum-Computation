@@ -1,0 +1,24 @@
+import Lean
+import IncompletenessReal.Basic
+
+open Lean Elab Command
+
+elab "assert_least_radials_axiom_free" : command => do
+	let axioms <- collectAxioms `least_radials_are_within_neutral_scope
+	unless axioms.isEmpty do
+		throwError m!"least_radials_are_within_neutral_scope depends on: {axioms}"
+
+#print axioms inverse_measurement_is_member_of_completed_unit_scope
+#print axioms completed_unit_outbound_outcome_is_member_of_scope
+#print axioms every_completed_unit_conjunction_outcome_is_member_of_scope
+#print axioms universal_completed_unit_outcome_membership
+#print axioms every_completed_unit_outcome_has_exact_R_scope_address
+#print axioms every_radial_term_is_conjunction_accounted
+#print axioms radial_term_magnitude_is_its_unit_leaf_count
+#print axioms same_polarity_conjunction_measures_as_sum
+#print axioms least_radials_are_within_neutral_scope
+#print axioms neutral_scope_contains_all_outbound_inverse_value_combinations
+#print axioms every_completed_unit_comparison_is_radially_valid
+#print axioms universal_neutral_scope_R_is_completed
+
+assert_least_radials_axiom_free

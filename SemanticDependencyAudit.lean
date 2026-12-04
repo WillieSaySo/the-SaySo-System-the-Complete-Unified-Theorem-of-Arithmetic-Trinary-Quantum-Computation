@@ -1,0 +1,12 @@
+import IncompletenessReal
+
+#print axioms say_so_semantic_layer_satisfies_say_so
+#print axioms every_radial_term_is_conjunction_accounted
+#print axioms every_completed_unit_comparison_has_radial_arithmetic_truth
+#print axioms say_so_raw_derivation_sound
+#print axioms say_so_derivation_sound
+#print axioms say_so_self_accounting_iff_raw_derivation
+#print axioms PROVSaySo_of_derivation
+#print axioms PROVSaySo_say_so
+#print axioms say_so_canonical_radial_conjunction_semantic_complete
+#print axioms say_so_universal_arithmetic_theorem

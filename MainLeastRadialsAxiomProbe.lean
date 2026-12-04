@@ -1,0 +1,3 @@
+import Main
+
+#print axioms least_radials_are_within_neutral_scope

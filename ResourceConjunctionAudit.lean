@@ -1,0 +1,11 @@
+import IncompletenessReal.Basic
+
+#print axioms positive_branch_of_superposed_conjunction
+#print axioms negative_branch_of_superposed_conjunction
+#print axioms radial_equation_derives_same_polarity_branches
+#print axioms radial_equation_elaborates_to_completed_account
+#print axioms radial_equation_has_completed_result_iff
+#print axioms radial_equation_has_completed_world_result_iff
+#print axioms parenthesis_corrected_equation_account_iff
+#print axioms parenthesis_corrected_equation_decision
+#print axioms parenthesis_corrected_equation_decides_iff

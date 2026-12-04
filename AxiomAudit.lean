@@ -1,0 +1,41 @@
+import IncompletenessReal
+
+#print axioms say_so_recursive_meta_explanation_and_consistent_derivability
+#print axioms say_so_global_syntactic_consistency
+#print axioms say_so_radial_equation_semantic_complete
+#print axioms say_so_derivation_sound
+#print axioms say_so_self_accounting_iff_internal_provability
+#print axioms say_so_tautological_definition
+#print axioms godel_projection_universal_completion
+#print axioms self_substituted_sentence_has_completed_say_so_account
+#print axioms prov_say_so_conjunction_decision_theorem
+#print axioms diagonalized_parenthesis_corrected_equation_biconditional
+#print axioms parenthesis_corrected_equation_decides_iff
+#print axioms terminal_zero_semantics
+#print axioms super_number_operational_derivation_account
+#print axioms say_so_fixed_point_refutation
+#print axioms say_so_represented_domain_complete
+#print axioms say_so_truth_biconditional
+#print axioms godel_incompleteness_conclusion_for_say_so_refuted
+#print axioms tarski_undefinability_conclusion_for_say_so_refuted
+#print axioms say_so_final_theorem
+#print axioms say_so_final_theorem_closed
+#print axioms constructiveFixedPointCodingCertificate
+#print axioms parse_scoped_equality_conjunction_quote
+#print axioms selfSubstitutedSentence_is_substitution
+#print axioms self_substituted_sentence_truth_biconditional
+
+#print axioms radial_negation_of_reverse_order_is_neutral
+#print axioms radial_nullified_zero_conjunction_law
+#print axioms radial_zero_full_definition
+#print axioms every_completed_unit_comparison_is_radially_valid
+#print axioms every_completed_unit_comparison_has_radial_arithmetic_truth
+#print axioms universal_neutral_scope_R_is_completed
+#print axioms every_radial_term_is_conjunction_accounted
+#print axioms say_so_holds
+#print axioms saySoSemanticLayer
+#print axioms say_so_semantic_layer_satisfies_say_so
+#print axioms say_so_raw_derivation_sound
+#print axioms PROVSaySo_of_derivation
+#print axioms PROVSaySo_say_so
+#print axioms say_so_proof_predicate_syntax_is_interpreted

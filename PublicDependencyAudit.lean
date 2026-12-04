@@ -1,0 +1,13 @@
+import IncompletenessReal
+
+#print axioms say_so_global_syntactic_consistency
+#print axioms say_so_recursive_meta_explanation_and_consistent_derivability
+#print axioms say_so_derivation_sound
+#print axioms say_so_self_accounting_iff_internal_provability
+#print axioms prov_say_so_conjunction_decision_theorem
+#print axioms diagonalized_parenthesis_corrected_equation_biconditional
+#print axioms terminal_zero_semantics
+#print axioms super_number_operational_derivation_account
+#print axioms say_so_represented_domain_complete
+#print axioms say_so_fixed_point_refutation
+#print axioms say_so_final_theorem_closed
