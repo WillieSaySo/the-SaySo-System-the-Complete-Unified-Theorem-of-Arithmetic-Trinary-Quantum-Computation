@@ -1,0 +1,8 @@
+import IncompletenessReal
+
+#print axioms radial_equation_has_completed_world_result_iff
+#print axioms parenthesis_corrected_equation_account_iff
+#print axioms parenthesis_corrected_equation_decides_iff
+#print axioms say_so_holds
+#print axioms say_so_universal_arithmetic_theorem
+#print axioms say_so_fixed_point_refutation

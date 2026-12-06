@@ -1,0 +1,7 @@
+import IncompletenessReal
+
+#print axioms say_so_represented_domain_complete
+#print axioms say_so_self_accounting_iff_internal_provability
+#print axioms say_so_radial_equation_semantic_complete
+#print axioms PROVSaySo_say_so
+#check @say_so_radial_equation_semantic_complete
